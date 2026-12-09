@@ -45,6 +45,9 @@ public class Wrist extends PeriodicSubsystem {
 
         this.pitchState = WristPitchState.STOW;
         this.rollState = WristRollState.NEUTRAL;
+
+        // wrist must be physically resting in its stow pose at boot
+        io.seedPosition(WristSettings.WRIST_STOW_ANGLE, WristSettings.WRIST_NEUTRAL_ROLL);
     }
 
     private void setPitchState(WristPitchState pitchState) {
@@ -55,21 +58,19 @@ public class Wrist extends PeriodicSubsystem {
         this.rollState = rollState;
     }
 
+    // plain pitch and roll; the IO layer does the left/right mixing
     private void runWristPosition(Angle pitch, Angle roll) {
         outputs.wristMode = WristIOOutputMode.POSITION;
-        outputs.wristTargetPitch = pitch.plus(roll);
-        outputs.wristTargetRoll = pitch.minus(roll);
-        
-        // Angle leftTarget = outputs.wristTargetPitch.plus(outputs.wristTargetRoll);
-        // Angle rightTarget = outputs.wristTargetPitch.minus(outputs.wristTargetRoll);
-
+        outputs.wristTargetPitch = pitch;
+        outputs.wristTargetRoll = roll;
     }
 
     private void stopWristMotor() {
         outputs.wristMode = WristIOOutputMode.STOP;
     }
 
-    private Angle getRollDelta(Angle target, Angle current) {
+    // returns the angle equivalent to target (mod 360) that is closest to current
+    private Angle getWrappedRoll(Angle target, Angle current) {
         double delta = Math.IEEEremainder(target.minus(current).in(Degrees), 360.0);
 
         // double min = WristSettings.ROLL_MIN.in(Degrees);
@@ -94,11 +95,7 @@ public class Wrist extends PeriodicSubsystem {
             stopWristMotor();
             return;
         }
-        
-        // I dont think these should be here.
-        // Won't this continually set pitch to wrist deploy etc.?
-        // runWristPosition should be outside of this and shouldn't be in periodic
-        // UPDATE: it can stay for now since we're just using commands that change states 
+
         Angle pitch =
                 switch (pitchState) {
                     case DEPLOY -> WristSettings.WRIST_DEPLOY_ANGLE;
@@ -115,7 +112,7 @@ public class Wrist extends PeriodicSubsystem {
         Angle measuredRoll =
                 inputs.motorLeftInputs.position.minus(inputs.motorRightInputs.position).div(2.0);
 
-        runWristPosition(pitch, getRollDelta(roll, measuredRoll));
+        runWristPosition(pitch, getWrappedRoll(roll, measuredRoll));
     }
 
     @Override

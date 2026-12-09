@@ -6,7 +6,6 @@
 package com.stuypulse.robot.subsystems.wrist;
 
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
-// import com.ctre.phoenix6.controls.VoltageOut;
 import com.stuypulse.robot.subsystems.wrist.WristConstants.WristMotorConfigs;
 import com.stuypulse.robot.util.talonfx.logged.LoggedTalonFX;
 import edu.wpi.first.units.measure.Angle;
@@ -18,6 +17,7 @@ public abstract class WristIOBase implements WristIO {
     private final MotionMagicVoltage leftPositionController;
     // private final VoltageOut leftVoltageController;
     private final MotionMagicVoltage rightPositionController;
+
     // private final VoltageOut rightVoltageController;
 
     public WristIOBase(LoggedTalonFX motorLeft, LoggedTalonFX motorRight) {
@@ -50,16 +50,16 @@ public abstract class WristIOBase implements WristIO {
                 motorRight.setControl(rightPositionController);
             }
 
-            // case VOLTAGE -> {
-            //     motorLeft.setControl(
-            //             leftVoltageController.withOutput(
-            //                     outputs.wristTargetPitchVoltage.plus(
-            //                             outputs.wristTargetRollVoltage)));
-            //     motorRight.setControl(
-            //             rightVoltageController.withOutput(
-            //                     outputs.wristTargetPitchVoltage.minus(
-            //                             outputs.wristTargetRollVoltage)));
-            // }
+                // case VOLTAGE -> {
+                //     motorLeft.setControl(
+                //             leftVoltageController.withOutput(
+                //                     outputs.wristTargetPitchVoltage.plus(
+                //                             outputs.wristTargetRollVoltage)));
+                //     motorRight.setControl(
+                //             rightVoltageController.withOutput(
+                //                     outputs.wristTargetPitchVoltage.minus(
+                //                             outputs.wristTargetRollVoltage)));
+                // }
 
             case STOP -> {
                 motorLeft.stopMotor();

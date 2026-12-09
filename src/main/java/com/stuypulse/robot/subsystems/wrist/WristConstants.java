@@ -53,11 +53,11 @@ interface WristConstants {
             LoggedNetworkNumber kI = new LoggedNetworkNumber("/Tuning/Wrist/Left/Gains/kI", 0.0);
             LoggedNetworkNumber kD = new LoggedNetworkNumber("/Tuning/Wrist/Left/Gains/kD", 0.0);
 
-            LoggedNetworkNumber kS = new LoggedNetworkNumber("/Tuning/Wrist/Left/Gains/kS", 0.0);
+            LoggedNetworkNumber kS = new LoggedNetworkNumber("/Tuning/Wrist/Left/Gains/kS", 0.3);
             LoggedNetworkNumber kV = new LoggedNetworkNumber("/Tuning/Wrist/Left/Gains/kV", 0.0);
             LoggedNetworkNumber kA = new LoggedNetworkNumber("/Tuning/Wrist/Left/Gains/kA", 0.0);
 
-            double kG = 0.5;
+            double kG = 0.25;
         }
 
         public interface Right {
@@ -65,59 +65,57 @@ interface WristConstants {
             LoggedNetworkNumber kI = new LoggedNetworkNumber("/Tuning/Wrist/Right/Gains/kI", 0.0);
             LoggedNetworkNumber kD = new LoggedNetworkNumber("/Tuning/Wrist/Right/Gains/kD", 0.0);
 
-            LoggedNetworkNumber kS = new LoggedNetworkNumber("/Tuning/Wrist/Right/Gains/kS", 0.0);
+            LoggedNetworkNumber kS = new LoggedNetworkNumber("/Tuning/Wrist/Right/Gains/kS", 0.25);
             LoggedNetworkNumber kV = new LoggedNetworkNumber("/Tuning/Wrist/Right/Gains/kV", 0.0);
             LoggedNetworkNumber kA = new LoggedNetworkNumber("/Tuning/Wrist/Right/Gains/kA", 0.0);
 
-            double kG = 0.5;
+            double kG = 0.2;
         }
     }
 
-        public interface WristMotorConfigs {
-            TalonFXConfig LEFT_MOTOR_CONFIG =
-                    new TalonFXConfig()
-                            .withInvertedValue(InvertedValue.Clockwise_Positive)
-                            .withNeutralMode(NeutralModeValue.Brake)
-                            .withSupplyCurrentLimit(Amps.of(30.0)) // TODO: ASK MEC
-                            .withStatorCurrentLimitEnabled(false)
-                            .withRampRate(0.25)
-                            .withPIDConstants(
-                                    WristGains.Left.kP.get(),
-                                    WristGains.Left.kI.get(),
-                                    WristGains.Left.kD.get(),
-                                    0)
-                            .withFFConstants(
-                                    WristGains.Left.kS.get(),
-                                    WristGains.Left.kV.get(),
-                                    WristGains.Left.kA.get(),
-                                    0.0,
-                                    0)
+    public interface WristMotorConfigs {
+        TalonFXConfig LEFT_MOTOR_CONFIG =
+                new TalonFXConfig()
+                        .withInvertedValue(InvertedValue.Clockwise_Positive)
+                        .withNeutralMode(NeutralModeValue.Brake)
+                        .withSupplyCurrentLimit(Amps.of(30.0)) // TODO: ASK MEC
+                        .withStatorCurrentLimitEnabled(false)
+                        .withRampRate(0.25)
+                        .withPIDConstants(
+                                WristGains.Left.kP.get(),
+                                WristGains.Left.kI.get(),
+                                WristGains.Left.kD.get(),
+                                0)
+                        .withFFConstants(
+                                WristGains.Left.kS.get(),
+                                WristGains.Left.kV.get(),
+                                WristGains.Left.kA.get(),
+                                0.0,
+                                0)
+                        .withStaticFeedforwardSign(StaticFeedforwardSignValue.UseVelocitySign, 0)
+                        .withGravityType(GravityTypeValue.Arm_Cosine)
+                        .withSensorToMechanismRatio(WristSettings.WRIST_GEAR_RATIO);
 
-    .withStaticFeedforwardSign(StaticFeedforwardSignValue.UseVelocitySign, 0)
-                            .withGravityType(GravityTypeValue.Arm_Cosine)
-                            .withSensorToMechanismRatio(WristSettings.WRIST_GEAR_RATIO);
-
-            TalonFXConfig RIGHT_MOTOR_CONFIG =
-                    new TalonFXConfig()
-                            .withInvertedValue(InvertedValue.CounterClockwise_Positive)
-                            .withNeutralMode(NeutralModeValue.Brake)
-                            .withSupplyCurrentLimit(Amps.of(30.0)) // TODO: ASK MEC
-                            .withStatorCurrentLimitEnabled(false)
-                            .withRampRate(0.25)
-                            .withPIDConstants(
-                                    WristGains.Right.kP.get(),
-                                    WristGains.Right.kI.get(),
-                                    WristGains.Right.kD.get(),
-                                    0)
-                            .withFFConstants(
-                                    WristGains.Right.kS.get(),
-                                    WristGains.Right.kV.get(),
-                                    WristGains.Right.kA.get(),
-                                    0.0,
-                                    0)
-
-    .withStaticFeedforwardSign(StaticFeedforwardSignValue.UseVelocitySign, 0)
-                            .withGravityType(GravityTypeValue.Arm_Cosine)
-                            .withSensorToMechanismRatio(WristSettings.WRIST_GEAR_RATIO);
-        }
+        TalonFXConfig RIGHT_MOTOR_CONFIG =
+                new TalonFXConfig()
+                        .withInvertedValue(InvertedValue.CounterClockwise_Positive)
+                        .withNeutralMode(NeutralModeValue.Brake)
+                        .withSupplyCurrentLimit(Amps.of(30.0)) // TODO: ASK MEC
+                        .withStatorCurrentLimitEnabled(false)
+                        .withRampRate(0.25)
+                        .withPIDConstants(
+                                WristGains.Right.kP.get(),
+                                WristGains.Right.kI.get(),
+                                WristGains.Right.kD.get(),
+                                0)
+                        .withFFConstants(
+                                WristGains.Right.kS.get(),
+                                WristGains.Right.kV.get(),
+                                WristGains.Right.kA.get(),
+                                0.0,
+                                0)
+                        .withStaticFeedforwardSign(StaticFeedforwardSignValue.UseVelocitySign, 0)
+                        .withGravityType(GravityTypeValue.Arm_Cosine)
+                        .withSensorToMechanismRatio(WristSettings.WRIST_GEAR_RATIO);
+    }
 }

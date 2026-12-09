@@ -45,6 +45,6 @@ public interface WristIO {
     public default void applyOutputs(WristIOOutputs outputs) {}
 
     public default void updateInputs(WristIOInputs inputs) {}
-    
+
     public default void seedPosition(Angle pitch, Angle roll) {}
 }

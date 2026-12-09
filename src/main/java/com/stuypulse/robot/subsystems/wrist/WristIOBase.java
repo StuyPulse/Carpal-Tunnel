@@ -12,7 +12,7 @@ import com.stuypulse.robot.util.talonfx.logged.LoggedTalonFX;
 import edu.wpi.first.units.measure.Angle;
 
 public abstract class WristIOBase implements WristIO {
-    public final LoggedTalonFX motorLeft;
+    private final LoggedTalonFX motorLeft;
     private final LoggedTalonFX motorRight;
 
     private final MotionMagicVoltage leftPositionController;
@@ -43,8 +43,8 @@ public abstract class WristIOBase implements WristIO {
     public void applyOutputs(WristIOOutputs outputs) {
         switch (outputs.wristMode) {
             case POSITION -> {
-                Angle leftTarget = outputs.wristTargetPitch.plus(outputs.wristTargetRoll);
-                Angle rightTarget = outputs.wristTargetPitch.minus(outputs.wristTargetRoll);
+                // Angle leftTarget = outputs.wristTargetPitch.plus(outputs.wristTargetRoll);
+                // Angle rightTarget = outputs.wristTargetPitch.minus(outputs.wristTargetRoll);
 
                 motorLeft.setControl(leftPositionController);
                 motorRight.setControl(rightPositionController);

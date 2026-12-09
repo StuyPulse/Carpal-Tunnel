@@ -57,8 +57,12 @@ public class Wrist extends PeriodicSubsystem {
 
     private void runWristPosition(Angle pitch, Angle roll) {
         outputs.wristMode = WristIOOutputMode.POSITION;
-        outputs.wristTargetPitch = pitch;
-        outputs.wristTargetRoll = roll;
+        outputs.wristTargetPitch = pitch.plus(roll);
+        outputs.wristTargetRoll = pitch.minus(roll);
+        
+        // Angle leftTarget = outputs.wristTargetPitch.plus(outputs.wristTargetRoll);
+        // Angle rightTarget = outputs.wristTargetPitch.minus(outputs.wristTargetRoll);
+
     }
 
     private void stopWristMotor() {
@@ -90,7 +94,11 @@ public class Wrist extends PeriodicSubsystem {
             stopWristMotor();
             return;
         }
-
+        
+        // I dont think these should be here.
+        // Won't this continually set pitch to wrist deploy etc.?
+        // runWristPosition should be outside of this and shouldn't be in periodic
+        // UPDATE: it can stay for now since we're just using commands that change states 
         Angle pitch =
                 switch (pitchState) {
                     case DEPLOY -> WristSettings.WRIST_DEPLOY_ANGLE;
